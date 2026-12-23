@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:fragment="head(title)">
+    <meta charset="UTF-8">
+    <title th:text="${title} + ' - PharmaCare'">PharmaCare</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<nav th:fragment="nav" class="nav">
+    <span class="brand">PharmaCare</span>
+    <a th:href="@{/}" id="navDashboard">Dashboard</a>
+    <a th:href="@{/medicines}" id="navMedicines">Medicines</a>
+    <a th:href="@{/prescriptions}" id="navPrescriptions">Prescriptions</a>
+    <a th:href="@{/reports}" id="navReports">Reports</a>
+    <span class="spacer"></span>
+    <span id="currentUser" sec:authentication="name">user</span>
+    <form th:action="@{/logout}" method="post"><button class="btn grey" id="logoutBtn" type="submit">Logout</button></form>
+</nav>
+<div th:fragment="messages">
+    <div id="message" class="alert ok" th:if="${message}" th:text="${message}"></div>
+    <div id="error" class="alert err" th:if="${error}" th:text="${error}"></div>
+</div>
+</body>
+</html>

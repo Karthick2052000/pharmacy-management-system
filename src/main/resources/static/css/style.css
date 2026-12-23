@@ -1,0 +1,33 @@
+* { box-sizing: border-box; }
+body { font-family: Arial, Helvetica, sans-serif; margin: 0; background: #f3f6f9; color: #1f2d3d; }
+.nav { background: #0b5e7e; color: #fff; padding: 12px 24px; display: flex; align-items: center; gap: 18px; }
+.nav a { color: #fff; text-decoration: none; font-weight: bold; }
+.nav a:hover { text-decoration: underline; }
+.nav .brand { font-size: 20px; margin-right: 20px; }
+.nav .spacer { flex: 1; }
+.nav form { margin: 0; }
+.container { max-width: 1100px; margin: 24px auto; padding: 0 16px; }
+h1 { margin-top: 0; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-bottom: 24px; }
+.card { background: #fff; border-radius: 8px; padding: 18px; box-shadow: 0 1px 4px rgba(0,0,0,.12); }
+.card .num { font-size: 28px; font-weight: bold; color: #0b5e7e; }
+.panel { background: #fff; border-radius: 8px; padding: 18px; box-shadow: 0 1px 4px rgba(0,0,0,.12); margin-bottom: 24px; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid #e3e8ee; }
+th { background: #eef3f7; }
+.btn { display: inline-block; background: #0b5e7e; color: #fff; border: 0; padding: 8px 16px; border-radius: 5px; cursor: pointer; text-decoration: none; font-size: 14px; }
+.btn.green { background: #2e8b57; }
+.btn.red { background: #c0392b; }
+.btn.grey { background: #7f8c8d; }
+.alert { padding: 10px 14px; border-radius: 5px; margin-bottom: 16px; }
+.alert.ok { background: #d9f2e3; color: #1d6b3c; }
+.alert.err { background: #fadbd8; color: #922b21; }
+label { display: block; margin: 12px 0 4px; font-weight: bold; }
+input, select { padding: 8px; width: 100%; max-width: 380px; border: 1px solid #b8c4d0; border-radius: 4px; }
+.field-error { color: #c0392b; font-size: 13px; display: block; }
+.badge { padding: 2px 8px; border-radius: 10px; font-size: 12px; color: #fff; }
+.badge.ok { background: #2e8b57; } .badge.low { background: #e67e22; } .badge.bad { background: #c0392b; }
+.badge.PENDING { background: #e67e22; } .badge.DISPENSED { background: #2e8b57; } .badge.REJECTED { background: #c0392b; }
+.login-box { max-width: 380px; margin: 80px auto; background: #fff; padding: 28px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,.15); }
+.inline { display: inline; }
+.hint { color: #6b7b8c; font-size: 13px; }

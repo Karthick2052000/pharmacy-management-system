@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Dashboard')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<div class="container">
+    <h1 id="pageTitle">Dashboard</h1>
+    <div th:replace="~{fragments :: messages}"></div>
+    <div class="cards">
+        <div class="card">Medicines<div class="num" id="totalMedicines" th:text="${totalMedicines}">0</div></div>
+        <div class="card">Low stock<div class="num" id="lowStockCount" th:text="${#lists.size(lowStock)}">0</div></div>
+        <div class="card">Expiring in 60 days<div class="num" id="expiringCount" th:text="${#lists.size(expiring)}">0</div></div>
+        <div class="card">Pending prescriptions<div class="num" id="pendingCount" th:text="${pendingCount}">0</div></div>
+        <div class="card">Dispensed<div class="num" id="dispensedCount" th:text="${dispensedCount}">0</div></div>
+        <div class="card">Revenue<div class="num" id="revenue" th:text="${'$' + #numbers.formatDecimal(revenue, 1, 'COMMA', 2, 'POINT')}">$0</div></div>
+    </div>
+    <div class="panel">
+        <h2>Low stock medicines</h2>
+        <table>
+            <tr><th>Name</th><th>Quantity</th><th>Reorder level</th><th>Supplier</th></tr>
+            <tr th:each="m : ${lowStock}">
+                <td th:text="${m.name}"></td><td th:text="${m.quantity}"></td>
+                <td th:text="${m.reorderLevel}"></td><td th:text="${m.supplier}"></td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(lowStock)}"><td colspan="4">Nothing low on stock</td></tr>
+        </table>
+    </div>
+    <div class="panel">
+        <h2>Expiring soon</h2>
+        <table>
+            <tr><th>Name</th><th>Expiry date</th><th>Days left</th><th>Quantity</th></tr>
+            <tr th:each="m : ${expiring}">
+                <td th:text="${m.name}"></td><td th:text="${m.expiryDate}"></td>
+                <td th:text="${m.daysToExpiry}"></td><td th:text="${m.quantity}"></td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(expiring)}"><td colspan="4">Nothing expiring soon</td></tr>
+        </table>
+    </div>
+</div>
+</body>
+</html>

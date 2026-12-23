@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Reports')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<div class="container">
+    <h1 id="pageTitle">Reports for Power BI</h1>
+    <div th:replace="~{fragments :: messages}"></div>
+    <div class="panel">
+        <p>CSV files are refreshed automatically at startup and every night at 01:00. Click the button to refresh them now.</p>
+        <p>Export folder: <code id="exportDir" th:text="${exportDir}"></code></p>
+        <form th:action="@{/reports/export}" method="post">
+            <button type="submit" id="exportBtn" class="btn green">Export CSV files now</button>
+        </form>
+    </div>
+    <div class="panel">
+        <h3>Download</h3>
+        <ul>
+            <li th:each="f : ${files}"><a th:href="@{/reports/download/{n}(n=${f})}" th:text="${f} + '.csv'"></a></li>
+        </ul>
+    </div>
+</div>
+</body>
+</html>

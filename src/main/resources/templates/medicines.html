@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments :: head('Medicines')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<div class="container">
+    <h1 id="pageTitle">Medicines</h1>
+    <div th:replace="~{fragments :: messages}"></div>
+    <div class="panel">
+        <form th:action="@{/medicines}" method="get">
+            <input type="text" id="q" name="q" th:value="${q}" placeholder="Search by name or category">
+            <button type="submit" id="searchBtn" class="btn">Search</button>
+            <a th:href="@{/medicines/new}" id="addMedicineBtn" class="btn green">+ Add medicine</a>
+        </form>
+    </div>
+    <div class="panel">
+        <table id="medicineTable">
+            <tr><th>Name</th><th>Category</th><th>Supplier</th><th>Price</th><th>Qty</th><th>Reorder</th><th>Expiry</th><th>Status</th><th>Actions</th></tr>
+            <tr th:each="m : ${medicines}">
+                <td class="name" th:text="${m.name}"></td>
+                <td th:text="${m.category}"></td>
+                <td th:text="${m.supplier}"></td>
+                <td th:text="${m.price}"></td>
+                <td class="qty" th:text="${m.quantity}"></td>
+                <td th:text="${m.reorderLevel}"></td>
+                <td th:text="${m.expiryDate}"></td>
+                <td>
+                    <span class="badge bad" th:if="${m.expired}">Expired</span>
+                    <span class="badge low" th:if="${!m.expired and m.lowStock}">Low stock</span>
+                    <span class="badge ok" th:if="${!m.expired and !m.lowStock}">In stock</span>
+                </td>
+                <td>
+                    <a class="btn editBtn" th:href="@{/medicines/{id}/edit(id=${m.id})}">Edit</a>
+                    <form class="inline" sec:authorize="hasRole('ADMIN')" th:action="@{/medicines/{id}/delete(id=${m.id})}" method="post"
+                          onsubmit="return confirm('Delete this medicine?');">
+                        <button type="submit" class="btn red deleteBtn">Delete</button>
+                    </form>
+                </td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(medicines)}"><td colspan="9">No medicines found</td></tr>
+        </table>
+    </div>
+</div>
+</body>
+</html>

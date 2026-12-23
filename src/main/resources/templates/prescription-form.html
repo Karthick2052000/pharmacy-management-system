@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('New prescription')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<div class="container">
+    <h1 id="pageTitle">New prescription</h1>
+    <div th:replace="~{fragments :: messages}"></div>
+    <div class="panel">
+        <form th:action="@{/prescriptions}" method="post">
+            <label for="patientName">Patient name</label>
+            <input type="text" id="patientName" name="patientName">
+            <label for="doctorName">Doctor name</label>
+            <input type="text" id="doctorName" name="doctorName">
+            <h3>Medicines (up to 3)</h3>
+            <div th:each="i : ${#numbers.sequence(0, 2)}">
+                <select th:id="'medicineId' + ${i}" name="medicineId">
+                    <option value="">-- select medicine --</option>
+                    <option th:each="m : ${medicines}" th:value="${m.id}" th:text="${m.name}"></option>
+                </select>
+                <input type="number" min="0" th:id="'quantity' + ${i}" name="quantity" placeholder="Qty" style="max-width:100px">
+            </div>
+            <p>
+                <button type="submit" id="saveBtn" class="btn green">Create prescription</button>
+                <a th:href="@{/prescriptions}" class="btn grey">Cancel</a>
+            </p>
+        </form>
+    </div>
+</div>
+</body>
+</html>

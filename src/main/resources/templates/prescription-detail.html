@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Prescription')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<div class="container">
+    <h1 id="pageTitle" th:text="'Prescription #' + ${p.id}">Prescription</h1>
+    <div th:replace="~{fragments :: messages}"></div>
+    <div class="panel">
+        <p>Patient: <b id="patient" th:text="${p.patientName}"></b></p>
+        <p>Doctor: <span th:text="${p.doctorName}"></span></p>
+        <p>Created: <span th:text="${#temporals.format(p.createdAt, 'yyyy-MM-dd HH:mm')}"></span> by <span th:text="${p.createdBy}"></span></p>
+        <p>Status: <span id="status" th:class="'badge ' + ${p.status}" th:text="${p.status}"></span></p>
+        <p th:if="${p.processedBy != null}">Processed by <span th:text="${p.processedBy}"></span></p>
+        <table>
+            <tr><th>Medicine</th><th>Qty</th><th>Unit price</th><th>Line total</th><th>Stock now</th></tr>
+            <tr th:each="i : ${p.items}">
+                <td th:text="${i.medicine.name}"></td>
+                <td th:text="${i.quantity}"></td>
+                <td th:text="${i.unitPrice}"></td>
+                <td th:text="${i.lineTotal}"></td>
+                <td th:text="${i.medicine.quantity}"></td>
+            </tr>
+        </table>
+        <h3>Total: $<span id="total" th:text="${p.total}"></span></h3>
+        <div th:if="${p.status.name() == 'PENDING'}">
+            <form class="inline" th:action="@{/prescriptions/{id}/dispense(id=${p.id})}" method="post">
+                <button type="submit" id="dispenseBtn" class="btn green">Dispense</button>
+            </form>
+            <form class="inline" th:action="@{/prescriptions/{id}/reject(id=${p.id})}" method="post">
+                <button type="submit" id="rejectBtn" class="btn red">Reject</button>
+            </form>
+        </div>
+        <p><a th:href="@{/prescriptions}" class="btn grey">Back</a></p>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Prescriptions')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<div class="container">
+    <h1 id="pageTitle">Prescriptions</h1>
+    <div th:replace="~{fragments :: messages}"></div>
+    <p><a th:href="@{/prescriptions/new}" id="newPrescriptionBtn" class="btn green">+ New prescription</a></p>
+    <div class="panel">
+        <table id="prescriptionTable">
+            <tr><th>#</th><th>Patient</th><th>Doctor</th><th>Created</th><th>Items</th><th>Total</th><th>Status</th><th></th></tr>
+            <tr th:each="p : ${prescriptions}">
+                <td th:text="${p.id}"></td>
+                <td th:text="${p.patientName}"></td>
+                <td th:text="${p.doctorName}"></td>
+                <td th:text="${#temporals.format(p.createdAt, 'yyyy-MM-dd HH:mm')}"></td>
+                <td th:text="${#lists.size(p.items)}"></td>
+                <td th:text="${p.total}"></td>
+                <td><span th:class="'badge ' + ${p.status}" th:text="${p.status}"></span></td>
+                <td><a class="btn" th:href="@{/prescriptions/{id}(id=${p.id})}">Open</a></td>
+            </tr>
+        </table>
+    </div>
+</div>
+</body>
+</html>
